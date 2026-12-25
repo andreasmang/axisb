@@ -1,39 +1,89 @@
-# Ax=b
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/axisb-logo-dark.svg">
+  <img src="assets/axisb-logo.svg" alt="Ax=b: Linear Algebra Toolkit" width="380">
+</picture>
 
-Ax=b &copy; 2018 [Andreas Mang](http://www.math.uh.edu/~andreas): This is a collection of Matlab code snippets to explore conceptual ideas in linear algebra. This toolkit is primarily designed to serve as a teaching tool.
+**Ax=b: Linear Algebra Toolkit**
 
-### General Instructions
-* To get started with Matlab take a look at the MathWorks [help](https://www.mathworks.com/help/matlab/getting-started-with-matlab.html).
-* To learn more about Matlab commands use the built in Matlab help and documentation. For example, if you want to learn about the `rand` command type `doc rand` or `help rand` into the Matlab command window.
-* The documentation can also be found online. You can simply type `Matlab cmd`, where `cmd` represents the command or operation you are interested in, into your favorite search engine to learn more about it.
-* Take a look at the scripts in the [examples](https://github.com/andreasmang/axisb/tree/master/examples) folder. These scripts provide code snippets to help you with your homework assignments.
-* Send me an [email](andreas@math.uh.edu) to make an appointment or visit me during my office hours if you feel that the resources you can find online or above are not adequate.
+A collection of MATLAB code snippets to explore conceptual ideas in linear algebra.
+The toolkit is primarily designed to serve as a teaching tool.
 
+The name is the linear system **Ax = b** read aloud: "A x is b". The logo shows
+what it means: the product **Ax** is a combination of the columns of **A** (the blue
+arrows), and solving the system means finding the weights **x** for which that
+combination is **b** (the gold arrow).
 
-### Download and Installation
-* Downloading the code or getting familiar with GitHub or Git itself is __not required__ for your linear algebra class. You can browse the repository by clicking on the folders and code files above. 
-* You can download the code to your computer by clicking the `clone or download` button on the top right. To download the code simply select `Download ZIP`.
+## Getting the code
 
-### Running the Code
-To run the examples and use the functions implemented in the `kernels` folder from the toplevel directory of the 'axisb' toolbox, run the `startup.m` script. This will add the necessary paths to your environment. Now you can run all examples and use all functions in the toolbox without having to change folders. 
+You do not need to know Git or GitHub for your linear algebra class. You can browse
+the files above, or click `Code` and then `Download ZIP` to get a copy.
 
-### Learning more about Git and GitHub
-These are advanced instructions and __not required__ for your linear algebra class.
+If you do use Git, clone the repository:
 
-* To clone the code, create a directory on your computer, go to that directory in your command window (i.e., your shell), and type the command
-
-```
-[andreasmang@mac: ~ ]$ git clone https://github.com/andreasmang/axisb.git .
+```sh
+git clone https://github.com/andreasmang/axisb.git
 ```
 
-This will download the repository to your computer. To get updates simply type `git pull` in that folder.
-* To clone the repository, Git needs to be installed on your computer. You can check by typing `git --version` in your command window (i.e., your shell). If the output looks something like this, you are good to go:
+To get updates later, run `git pull` in that folder. If you want to learn more about
+Git, start with
+[Getting Started - Git Basics](https://git-scm.com/book/en/v2/Getting-Started-Git-Basics).
 
-```
-[andreasmang@mac: ~ ]$ git --version
-git version 2.17.2 (Apple Git-113)
+## Running the code
+
+Start MATLAB in the `axisb` folder and run `startup.m`. It adds `examples`, `kernel`,
+and `homework` to your path, so you can run every script without changing folders. Note
+that it also clears your workspace and closes all figures.
+
+```matlab
+startup
+exSolveLinSys
 ```
 
-* There are a lot of good online resources to learn more about `git`. Two examples are:
-  * https://product.hubspot.com/blog/git-and-github-tutorial-for-beginners
-  * https://git-scm.com/book/en/v2/Getting-Started-Git-Basics
+## What is in it
+
+| Folder       | What is in it                                                          |
+|--------------|------------------------------------------------------------------------|
+| `examples/`  | short scripts that show how to do something in MATLAB (see below)      |
+| `homework/`  | templates for the homework problems (`hw01.m`, `hw02.m`, ...)          |
+| `kernel/`    | the three elementary row operations as functions                       |
+| `gallery/`   | functions that generate test matrices                                  |
+| `templates/` | an example of how to format a homework script                          |
+
+In many homework templates, the parts you need to fill in are marked
+`ADD YOUR CODE HERE`.
+
+### Row operations
+
+| Function              | What it does                                        |
+|-----------------------|-----------------------------------------------------|
+| `replace(A,r1,r2,s)`  | replaces row `r1` with row `r1` plus `s` times row `r2` |
+| `swap(A,r1,r2)`       | interchanges rows `r1` and `r2`                     |
+| `scale(A,r,s)`        | multiplies row `r` by a nonzero scalar `s`          |
+
+### Examples
+
+| Script              | Topic                                      |
+|---------------------|--------------------------------------------|
+| `exCreateVariables` | create scalars, vectors, and matrices      |
+| `exAccessEntries`   | read entries of vectors and matrices       |
+| `exSetEntries`      | set entries of vectors and matrices        |
+| `exDisplayNumbers`  | print numbers with `fprintf`               |
+| `exPlotCurves`      | plot curves                                |
+| `exVectorOp`        | vector operations                          |
+| `exComputeNorm`     | vector norms                               |
+| `exMatrixRowOp`     | row operations                             |
+| `exElementaryMat`   | elementary matrices                        |
+| `exInvertMatrices`  | matrix inverses                            |
+| `exSolveLinSys`     | solve linear systems                       |
+
+## Getting help
+
+* New to MATLAB? Start with the MathWorks guide
+  [Get Started with MATLAB](https://www.mathworks.com/help/matlab/getting-started-with-matlab.html).
+* To learn about a command, type `help` or `doc` and its name in the MATLAB command
+  window, for example `doc rand`.
+* If you are still stuck, come to office hours or send me an email.
+
+## Contact
+
+&copy; 2018 Prof. Dr. Andreas Mang, <andreas.mang@tufts.edu>
